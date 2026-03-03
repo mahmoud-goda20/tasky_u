@@ -1,123 +1,197 @@
 import 'package:flutter/material.dart';
+import 'package:tasky_u/core/constants/app_sizes.dart';
 
 ThemeData lightTheme = ThemeData(
   useMaterial3: true,
   brightness: Brightness.light,
-  popupMenuTheme: PopupMenuThemeData(
-    color: const Color(0xffF6F7F9),
-    shape: RoundedRectangleBorder(
-      side: BorderSide(color: Color(0xff15B86C), width: 1),
-      borderRadius: BorderRadius.circular(16),
-    ),
-    elevation: 4,
-    shadowColor: const Color(0xff15B86C),
-  ),
-  iconTheme: IconThemeData(color: Color(0xff161F1B)),
   colorScheme: ColorScheme.light(
-    primaryContainer: Color(0xffFFFFFF),
-    secondaryContainer: (Color(0xffF6F7F9)),
+    primaryContainer: Color(0xFFFFFFFF),
+    secondary: Color(0xFF3A4640),
   ),
-  checkboxTheme: CheckboxThemeData(
-    side: BorderSide(color: Color(0xffD1DAD6), width: 2),
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
-  ),
-  bottomNavigationBarTheme: BottomNavigationBarThemeData(
-    backgroundColor: const Color(0xffF6F7F9),
-    type: BottomNavigationBarType.fixed,
-    unselectedItemColor: const Color(0xff3A4640),
-    selectedItemColor: const Color(0xff15B86C),
-  ),
-  splashFactory: NoSplash.splashFactory,
-  inputDecorationTheme: InputDecorationTheme(
-    fillColor: const Color(0xffFFFFFF),
-    filled: true,
-    hintStyle: const TextStyle(color: Color(0xff9E9E9E)),
-    focusedBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(16),
-      borderSide: BorderSide(color: Color(0xffD1DAD6)),
-    ),
-    enabledBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(16),
-      borderSide: BorderSide(color: Color(0xffD1DAD6)),
-    ),
-    errorBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(16),
-      borderSide: BorderSide(color: Colors.red),
-    ),
-    focusedErrorBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(16),
-      borderSide: BorderSide(color: Colors.red),
-    ),
-  ),
-  scaffoldBackgroundColor: const Color(0xffF6F7F9),
-  elevatedButtonTheme: ElevatedButtonThemeData(
-    style: ElevatedButton.styleFrom(
-      backgroundColor: const Color(0xff15B86C),
-      foregroundColor: const Color(0xffFFFCFC),
-      fixedSize: Size(double.infinity, 40),
-    ),
-  ),
-  appBarTheme: const AppBarTheme(
-    backgroundColor: Color(0xffF6F7F9),
+  scaffoldBackgroundColor: Color(0xFFF6F7F9),
+  appBarTheme: AppBarTheme(
+    backgroundColor: Color(0xFFF6F7F9),
     titleTextStyle: TextStyle(
-      color: Color(0xff161F1B),
-      fontSize: 20,
-      fontWeight: FontWeight.w400,
+      color: Color(0xFF161F1B),
+      fontSize: AppSizes.sp20,
     ),
     centerTitle: true,
-    iconTheme: IconThemeData(color: Color(0xff161F1B)),
+    iconTheme: IconThemeData(
+      color: Color(0xFF161F1B),
+    ),
   ),
   switchTheme: SwitchThemeData(
-    trackColor: WidgetStateProperty.resolveWith((state) {
-      if (state.contains(WidgetState.selected)) {
-        return Color(0xff15B86C);
+    trackColor: WidgetStateProperty.resolveWith((states) {
+      if (states.contains(WidgetState.selected)) {
+        return Color(0xFF15B86C);
       }
       return Colors.white;
     }),
-    thumbColor: WidgetStateProperty.resolveWith((state) {
-      if (state.contains(WidgetState.selected)) {
+    thumbColor: WidgetStateProperty.resolveWith((states) {
+      if (states.contains(WidgetState.selected)) {
         return Colors.white;
       }
-      return Color(0xff9E9E9E);
+      return Color(0xFF9E9E9E);
     }),
-    trackOutlineColor: WidgetStateProperty.resolveWith((state) {
-      if (state.contains(WidgetState.selected)) {
+    trackOutlineColor: WidgetStateProperty.resolveWith((states) {
+      if (states.contains(WidgetState.selected)) {
         return Colors.transparent;
       }
-      return Color(0xff9E9E9E);
+      return Color(0xFF9E9E9E);
     }),
-    trackOutlineWidth: WidgetStateProperty.resolveWith((state) {
-      if (state.contains(WidgetState.selected)) {
+    trackOutlineWidth: WidgetStateProperty.resolveWith((states) {
+      if (states.contains(WidgetState.selected)) {
         return 0;
       }
       return 2;
     }),
   ),
+  elevatedButtonTheme: ElevatedButtonThemeData(
+    style: ElevatedButton.styleFrom(
+        backgroundColor: Color(0XFF15B86C),
+        foregroundColor: Color(0xFFFFFCFC),
+        textStyle: TextStyle(
+          fontSize: AppSizes.sp14,
+          fontWeight: FontWeight.w500,
+        ),
+        minimumSize: Size.fromHeight(AppSizes.h40)),
+  ),
+  textButtonTheme: TextButtonThemeData(
+    style: TextButton.styleFrom(
+      foregroundColor: Colors.black,
+    ),
+  ),
+  floatingActionButtonTheme: FloatingActionButtonThemeData(
+    backgroundColor: Color(0xFF15B86C),
+    foregroundColor: Color(0xFFFFFCFC),
+    extendedTextStyle: TextStyle(
+      fontSize: AppSizes.sp14,
+      fontWeight: FontWeight.w500,
+    ),
+  ),
   textTheme: TextTheme(
     displaySmall: TextStyle(
-      fontSize: 24,
-      color: Color(0xff161F1B),
+      fontSize: AppSizes.sp24,
+      color: Color(0xFF161F1B),
       fontWeight: FontWeight.w400,
     ),
     displayMedium: TextStyle(
-      fontSize: 28,
-      color: Color(0xff161F1B),
+      fontSize: AppSizes.sp28,
+      color: Color(0xFF161F1B),
       fontWeight: FontWeight.w400,
     ),
     displayLarge: TextStyle(
-      fontSize: 32,
-      color: Color(0xff161F1B),
-      fontWeight: FontWeight.w400,
-    ),
-    titleMedium: TextStyle(
-      fontSize: 16,
-      color: Color(0xff161F1B),
+      fontSize: AppSizes.sp32,
+      color: Color(0xFF161F1B),
       fontWeight: FontWeight.w400,
     ),
     titleSmall: TextStyle(
-      fontSize: 14,
-      color: Color(0xff3A4640),
+      color: Color(0xFF3A4640),
+      fontSize: AppSizes.sp14,
       fontWeight: FontWeight.w400,
+    ),
+    titleMedium: TextStyle(
+      color: Color(0xFF161F1B),
+      fontSize: AppSizes.sp16,
+      fontWeight: FontWeight.w400,
+    ),
+    titleLarge: TextStyle(
+      color: Color(0xFF6A6A6A),
+      fontSize: AppSizes.sp16,
+      decoration: TextDecoration.lineThrough,
+      decorationColor: Color(0xFF49454F),
+      overflow: TextOverflow.ellipsis,
+      fontWeight: FontWeight.w400,
+    ),
+    labelSmall: TextStyle(
+      fontWeight: FontWeight.w400,
+      color: Color(0xFF161F1B),
+      fontSize: AppSizes.sp20,
+    ),
+    labelMedium: TextStyle(color: Colors.black, fontSize: AppSizes.sp16),
+    labelLarge: TextStyle(color: Colors.black, fontSize: AppSizes.sp24),
+  ),
+  inputDecorationTheme: InputDecorationTheme(
+    hintStyle: TextStyle(
+      color: Color(0xFF9E9E9E),
+    ),
+    filled: true,
+    fillColor: Color(0xFFFFFFFF),
+    focusColor: Color(0xFFD1DAD6),
+    errorBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(16),
+      borderSide: BorderSide(
+        color: Colors.red,
+        width: 0.5,
+      ),
+    ),
+    focusedBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(16),
+      borderSide: BorderSide(
+        color: Color(0xFFD1DAD6),
+        width: 0.5,
+      ),
+    ),
+    enabledBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(16),
+      borderSide: BorderSide(
+        color: Color(0xFFD1DAD6),
+        width: 0.5,
+      ),
+    ),
+    border: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(16),
+      borderSide: BorderSide(
+        color: Color(0xFFD1DAD6),
+        width: 0.5,
+      ),
+    ),
+  ),
+  checkboxTheme: CheckboxThemeData(
+    side: BorderSide(
+      color: Color(0xFFD1DAD6),
+      width: AppSizes.w2,
+    ),
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(AppSizes.r4),
+    ),
+  ),
+  iconTheme: IconThemeData(
+    color: Color(0xFF161F1B),
+  ),
+  listTileTheme: ListTileThemeData(
+    titleTextStyle: TextStyle(
+      color: Color(0xFF161F1B),
+      fontSize: AppSizes.sp16,
+      fontWeight: FontWeight.w400,
+    ),
+  ),
+  dividerTheme: DividerThemeData(color: Color(0xFFD1DAD6)),
+  textSelectionTheme: TextSelectionThemeData(
+    cursorColor: Colors.black,
+    selectionColor: Colors.white,
+    selectionHandleColor: Colors.black,
+  ),
+  bottomNavigationBarTheme: BottomNavigationBarThemeData(
+    backgroundColor: Color(0xFFF6F7F9),
+    type: BottomNavigationBarType.fixed,
+    unselectedItemColor: Color(0xFF3A4640),
+    selectedItemColor: Color(0xFF14A662),
+  ),
+  splashFactory: NoSplash.splashFactory,
+  popupMenuTheme: PopupMenuThemeData(
+    color: Color(0xFFF6F7F9),
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(AppSizes.r16),
+    ),
+    elevation: 2,
+    shadowColor: Color(0xFF15B86C),
+    labelTextStyle: WidgetStateProperty.all(
+      TextStyle(
+        fontSize: AppSizes.sp20,
+        fontWeight: FontWeight.w400,
+        color: Colors.black,
+      ),
     ),
   ),
 );

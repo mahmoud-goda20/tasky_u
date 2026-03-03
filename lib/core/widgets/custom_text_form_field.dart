@@ -1,40 +1,36 @@
 import 'package:flutter/material.dart';
+import 'package:tasky_u/core/constants/app_sizes.dart';
 
 class CustomTextFormField extends StatelessWidget {
   const CustomTextFormField({
     super.key,
-    required this.fieldTittle,
     required this.controller,
     required this.hintText,
-    this.maxLines,
+    required this.title,
     this.validator,
+    this.maxLines,
   });
-  final String fieldTittle;
-  final String hintText;
-  final int? maxLines;
+
   final TextEditingController controller;
-  final String? Function(String?)? validator;
+  final String title;
+  final String hintText;
+  final Function(String?)? validator;
+  final int? maxLines;
+
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          fieldTittle,
-          style: Theme.of(
-            context,
-          ).textTheme.displaySmall!.copyWith(fontSize: 16),
-        ),
-        const SizedBox(height: 8),
+        Text(title, style: Theme.of(context).textTheme.titleMedium),
+        SizedBox(height: AppSizes.ph8),
         TextFormField(
-          validator: validator,
           controller: controller,
+          style: Theme.of(context).textTheme.labelMedium,
           maxLines: maxLines,
-          cursorColor: Theme.of(context).iconTheme.color,
-          style: Theme.of(
-            context,
-          ).textTheme.displaySmall!.copyWith(fontSize: 16),
-          decoration: InputDecoration(hintText: hintText,),
+          validator:
+              validator != null ? (String? value) => validator!(value) : null,
+          decoration: InputDecoration(hintText: hintText),
         ),
       ],
     );

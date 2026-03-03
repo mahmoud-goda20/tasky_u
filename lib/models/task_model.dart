@@ -2,15 +2,15 @@ class TaskModel {
   final int id;
   final String taskName;
   final String taskDescription;
-  final bool isPriority;
-  bool isChecked;
+  final bool isHighPriority;
+  bool isDone;
 
   TaskModel({
     required this.id,
     required this.taskName,
     required this.taskDescription,
-    required this.isPriority,
-    this.isChecked = false,
+    required this.isHighPriority,
+    this.isDone = false,
   });
 
   factory TaskModel.fromJson(Map<String, dynamic> json) {
@@ -18,8 +18,8 @@ class TaskModel {
       id: json["id"],
       taskName: json["taskName"],
       taskDescription: json["taskDescription"],
-      isPriority: json["isPriority"],
-      isChecked: json["isChecked"] ?? false,
+      isHighPriority: json["isHighPriority"],
+      isDone: json["isDone"] ?? false,
     );
   }
 
@@ -28,8 +28,13 @@ class TaskModel {
       "id": id,
       "taskName": taskName,
       "taskDescription": taskDescription,
-      "isPriority": isPriority,
-      "isChecked": isChecked,
+      "isHighPriority": isHighPriority,
+      "isDone": isDone,
     };
+  }
+
+  @override
+  String toString() {
+    return 'TaskModel{id: $id, taskName: $taskName, taskDescription: $taskDescription, isHighPriority: $isHighPriority, isDone: $isDone}';
   }
 }

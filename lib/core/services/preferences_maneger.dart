@@ -1,15 +1,15 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
-class PreferencesManeger {
-  static final PreferencesManeger _instance = PreferencesManeger._internal();
+class PreferencesManager {
+  static final PreferencesManager _instance = PreferencesManager._internal();
 
-  //factory constractor to return singleton instance
-  factory PreferencesManeger() {
+  // Factory constructor to return singleton instance
+  factory PreferencesManager() {
     return _instance;
   }
 
-  //private constructor
-  PreferencesManeger._internal();
+  // private constructor
+  PreferencesManager._internal();
 
   late final SharedPreferences _preferences;
 
@@ -17,7 +17,11 @@ class PreferencesManeger {
     _preferences = await SharedPreferences.getInstance();
   }
 
-  //set
+  // set
+  Future<bool> setString(String key, String value) async {
+    return await _preferences.setString(key, value);
+  }
+
   Future<bool> setBool(String key, bool value) async {
     return await _preferences.setBool(key, value);
   }
@@ -34,11 +38,7 @@ class PreferencesManeger {
     return await _preferences.setStringList(key, value);
   }
 
-  Future<bool> setString(String key, String value) async {
-    return await _preferences.setString(key, value);
-  }
-
-  //get
+  // get
   String? getString(String key) {
     return _preferences.getString(key);
   }
@@ -59,7 +59,7 @@ class PreferencesManeger {
     return _preferences.getStringList(key);
   }
 
-  //delete
+  // delete
   remove(String key) async {
     await _preferences.remove(key);
   }
